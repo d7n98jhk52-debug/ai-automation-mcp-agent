@@ -1,0 +1,37 @@
+Tool 'lookup_order' raised an unexpected exception
+Traceback (most recent call last):
+  File "<PINNED_PREVIOUS_ENV>\.venv\Lib\site-packages\mcp\server\mcpserver\tools\base.py", line 213, in run
+    result = await self.fn_metadata.call_fn(self.fn, self.is_async, self._to_keywords(validated), pass_directly)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PINNED_PREVIOUS_ENV>\.venv\Lib\site-packages\mcp\server\mcpserver\utilities\func_metadata.py", line 211, in call_fn
+    return await anyio.to_thread.run_sync(functools.partial(fn, **kwargs))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PINNED_PREVIOUS_ENV>\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PINNED_PREVIOUS_ENV>\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "<PINNED_PREVIOUS_ENV>\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT>\fault_server.py", line 22, in lookup_order
+    raise RuntimeError("Synthetic backend unavailable")
+RuntimeError: Synthetic backend unavailable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<PINNED_PREVIOUS_ENV>\.venv\Lib\site-packages\mcp\server\mcpserver\server.py", line 531, in _handle_call_tool
+    return await self.call_tool(params.name, params.arguments or {}, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PINNED_PREVIOUS_ENV>\.venv\Lib\site-packages\mcp\server\mcpserver\server.py", line 612, in call_tool
+    return await self._tool_manager.call_tool(name, arguments, context, convert_result=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PINNED_PREVIOUS_ENV>\.venv\Lib\site-packages\mcp\server\mcpserver\tools\tool_manager.py", line 105, in call_tool
+    return await tool.run(arguments, context, convert_result=convert_result)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PINNED_PREVIOUS_ENV>\.venv\Lib\site-packages\mcp\server\mcpserver\tools\base.py", line 247, in run
+    raise UnexpectedToolError(f"Error executing tool {self.name}") from exc
+mcp.server.mcpserver.exceptions.UnexpectedToolError: Error executing tool lookup_order
+

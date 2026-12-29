@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+*.gguf
+*.zip
+portable/
+*_raw.txt
+*.stderr.txt
+.env
